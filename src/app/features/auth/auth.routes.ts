@@ -9,25 +9,18 @@ export const authRoutes: Routes = [
     component: AuthLayoutComponent,
     children: [
       {
-        path: 'login',
+        path: 'login', 
         component: LoginPageComponent
       },
       {
-        path: 'register',
+        path: 'register', 
         component: RegisterPageComponent
       },
       {
-        path: '**',
-        redirectTo: 'login',
+        path: '**', 
+        redirectTo: 'login'
       },
     ],
   },
-  {
-    path: '**',
-    redirectTo: '',
-  }
 ];
 
-
-
-export default authRoutes;
