@@ -3,8 +3,8 @@ import { RouterOutlet } from "@angular/router";
 
 @Component({
   selector: 'app-auth-layout',
+  standalone: true,
   imports: [RouterOutlet],
   templateUrl: './authLayout.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthLayoutComponent { }
