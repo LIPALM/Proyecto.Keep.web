@@ -53,6 +53,6 @@ export class LoginPageComponent {
 
   private showError() {
     this.hasError.set(true);
-    setTimeout(() => this.hasError.set(false), 500);
+    setTimeout(() => this.hasError.set(false), 3000);
   }
 }
