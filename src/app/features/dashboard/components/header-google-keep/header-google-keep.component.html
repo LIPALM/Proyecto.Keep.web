@@ -1,1 +1,13 @@
-<p>header-google-keep works!</p>
+<section class="flex flex-row w-full items-center gap-10 px-2 py-1.5">
+  @for (item of SearchQuery; track item.id) {
+    <div class="flex flex-1 bg-white border border-gray-300 rounded-lg px-4 py-2  inset-shadow-sm">
+      <input
+      type="text"
+      [placeholder]="item.query"
+      class="flex-1 bg-transparent focus:outline-none ml-2 text-sm text-gray-900"
+      />
+      <img [src]="item.icons" alt="Icono" class="w-5 h-5">
+    </div>
+  }
+  <div>2</div>
+</section>
