@@ -12,6 +12,16 @@ export const dashboardRoutes: Routes = [
         path: '',
         canMatch: [authGuard],
         loadChildren: () => import('../note/note.routes').then(m => m.noteRoutes)
+      },
+      {
+        path: '',
+        canMatch: [authGuard],
+        loadChildren: () => import('../reminders/reminders.routes').then(m => m.remindersRoutes)
+      },
+      {
+        path: '',
+        canMatch: [authGuard],
+        loadChildren: () => import('../trashh/trash.routes').then(m => m.TrashRoutes)
       }
     ]
   },
