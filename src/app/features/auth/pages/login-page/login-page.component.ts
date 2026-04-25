@@ -2,18 +2,21 @@ import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angu
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from 'src/app/core/services/auth.service';
+import { LucideAngularModule, X } from "lucide-angular";
 
 @Component({
   selector: 'app-login-page',
   imports: [
     RouterLink,
     ReactiveFormsModule,
-  ],
+    LucideAngularModule
+],
   templateUrl: './login-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPageComponent {
   private _authService = inject(AuthService);
+  readonly X = X;
 
   getErrorMessage = input<string>('Email o contraseña incorrectos.');
   getError = input<string>('Credenciales inválidas');
@@ -44,7 +47,7 @@ export class LoginPageComponent {
     this._authService.login$({ email: email!, password: password! }).subscribe(isAuthenticated => {
       this.isSaving.set(false);
       if (isAuthenticated) {
-        this.router.navigateByUrl('/');
+        this.router.navigateByUrl('/notes');
       } else {
         this.showError();
       }
