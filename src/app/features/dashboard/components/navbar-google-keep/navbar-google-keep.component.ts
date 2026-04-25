@@ -4,21 +4,27 @@ import { AuthService } from 'src/app/core/services/auth.service';
 import { LogOutInterface } from '../../interfaces/logout.interface';
 import { MenuOptionsInterface } from '../../interfaces/menu-options.interface';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NgClass } from '@angular/common';
+import { ThemeService } from 'src/app/core/services/theme.service';
+import { LucideAngularModule, Trash2, Bell, Lightbulb, LogOut, LucideIconData } from 'lucide-angular';
 
 @Component({
   selector: 'navbar-google-keep',
   imports: [
     RouterLink,
-    // RouterLinkActive
-  ],
+    NgClass,
+    LucideAngularModule
+],
   templateUrl: './navbar-google-keep.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarGoogleKeepComponent {
+  readonly Trash2 = Trash2;
+
   authService = inject(AuthService);
+  themeService = inject(ThemeService);
 
   selectMenuOptionId = signal<number>(0);
-
 
   LogoTitulo: LogoTituloInterface[] = [
     {
@@ -32,7 +38,9 @@ export class NavbarGoogleKeepComponent {
     {
       id: 1,
       logo: '/assets/icons/logout-icons.svg',
-      titulo: 'Cerrar Sesión'
+      titulo: 'Cerrar Sesión',
+      iconType: 'lucide',
+      icon: LogOut
     }
   ];
 
@@ -40,20 +48,23 @@ export class NavbarGoogleKeepComponent {
     {
       id: 1,
       name: 'Notas',
-      icon: '/assets/icons/notes-icons.svg',
-      route: '/notes'
+      iconType: 'lucide',
+      icon: Lightbulb,
+      route: '/notes',
     },
     {
       id: 2,
       name: 'Recordatorios',
-      icon: '/assets/icons/reminders-icons.svg',
-      route: '/reminders'
+      iconType: 'lucide',
+      icon: Bell,
+      route: '/reminders',
     },
     {
       id: 3,
       name: 'Papelera',
-      icon: '/assets/icons/bin-icons.svg',
-      route: '/trash'
+      iconType: 'lucide',
+      icon: Trash2,
+      route: '/trash',
     },
   ]
 
