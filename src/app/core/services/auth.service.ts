@@ -5,6 +5,7 @@ import { catchError, map, Observable, of } from "rxjs";
 import { environment } from "src/environments/environments";
 import { AuthResponse } from "../models/auth-response.interface";
 import { UserLogin, UserRegister } from "../models/user.interface";
+import { TokenPayload } from "../models/token-payload.interface";
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -13,6 +14,21 @@ export class AuthService {
   private _apiUrl = `${environment.apiUser}/api/v1`;
 
   private _token = signal<string | null>(localStorage.getItem('token'));
+
+  private decodeToken(token: string): TokenPayload | null {
+    try {
+      const payload = token.split('.')[1];
+      return JSON.parse(atob(payload));
+    } catch {
+      return null;
+    }
+  }
+
+  currentUser = computed<TokenPayload | null>(() => {
+    const token = this._token();
+    if (!token) return null;
+    return this.decodeToken(token);
+  });
 
   token = computed(() => this._token());
   isAuthenticated = computed(() => !!this._token());
