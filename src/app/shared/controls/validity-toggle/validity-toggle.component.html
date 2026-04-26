@@ -1,0 +1,21 @@
+<div class="flex items-center gap-2">
+  <button
+    type="button"
+    (click)="toggle()"
+    class="relative inline-flex items-center w-9 h-5 rounded-full transition-all duration-300 focus:outline-none"
+    [class.bg-green-500]="isChecked()"
+    [class.bg-red-500]="!isChecked()">
+    <span
+      class="absolute w-3.5 h-3.5 transition-all duration-300 transform bg-white rounded-full shadow left-0.5"
+      [class.translate-x-4]="isChecked()">
+    </span>
+  </button>
+
+  <!-- Label al lado, no abajo -->
+  <span
+    class="text-xs transition-colors duration-300"
+    [class.text-green-600]="isChecked()"
+    [class.text-red-500]="!isChecked()">
+    {{ isChecked() ? stateTrue : stateFalse }}
+  </span>
+</div>
