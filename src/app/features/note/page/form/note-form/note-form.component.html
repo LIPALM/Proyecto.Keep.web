@@ -1,0 +1,65 @@
+<div class="relative flex flex-col max-w-lg w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg shadow-md">
+  @if (!isExpanded()) {
+    <div class="flex flex-row items-center px-8 py-3">
+      <input
+        type="text"
+        placeholder="Añade una nota..."
+        (click)="expand()"
+        readonly
+        class="flex-1 bg-transparent focus:outline-none text-sm dark:text-gray-100 text-gray-900 cursor-pointer"
+      />
+      <div class="flex flex-row items-center gap-1">
+        <button class="hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full p-2 transition-colors duration-300">
+          <lucide-icon [name]="FilePlus" class="w-5 h-5 text-gray-500 dark:text-gray-400"/>
+        </button>
+        <button class="hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full p-2 transition-colors duration-300">
+          <lucide-icon [name]="Image" class="w-5 h-5 text-gray-500 dark:text-gray-400"/>
+        </button>
+      </div>
+    </div>
+  }
+  @if (isExpanded()) {
+    <form [formGroup]="noteForm" class="flex flex-col px-4 pt-3 pb-2 gap-4">
+      <div class="relative flex flex-col">
+        <input
+          type="text"
+          placeholder="Título"
+          formControlName="title"
+          class="bg-transparent pb-1 border-b border-gray-300 dark:border-gray-700 focus:outline-none text-sm font-semibold dark:text-gray-100 text-gray-900"
+          [class.border-red-300]="noteForm.get('title')?.errors && noteForm.get('title')?.touched"
+          />
+          <!-- [class.outline-red-500]="noteForm.get('title')?.errors ?? false" -->
+        <form-error-label [control]="noteForm.get('title')!"/>
+      </div>
+      <div class="relative flex flex-col">
+        <input
+          type="text"
+          placeholder="Añade una nota..."
+          formControlName="content"
+          class="bg-transparent pb-1 border-b border-gray-300 dark:border-gray-700 focus:outline-none text-sm dark:text-gray-100 text-gray-900"
+          [class.border-red-300]="noteForm.get('content')?.errors && noteForm.get('content')?.touched"
+        />
+        <form-error-label [control]="noteForm.get('content')!"/>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <!-- Toggle a la izquierda -->
+        <div class="flex items-center gap-2">
+          <validity-toggle [form]="noteForm" controlName="activo" stateTrue="Activo" stateFalse="Inactivo"/>
+        </div>
+        <!-- Botones pequeños a la derecha -->
+        <div class="flex items-center gap-2">
+          <button
+            (click)="close()"
+            class="text-xs px-3 py-1.5 border border-gray-200 dark:border-gray-600 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+            Cerrar
+          </button>
+          <button
+            (click)="saveNote()"
+            class="text-xs px-3 py-1.5 border border-gray-200 dark:border-gray-600 rounded-md bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+            Guardar
+          </button>
+        </div>
+      </div>
+    </form>
+  }
+</div>

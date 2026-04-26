@@ -5,7 +5,9 @@
   "compilerOptions": {
     "baseUrl": "./",
     "paths": {
-      "@auth/*": ["./src/app/features/auth/*"]
+      "@auth/*": ["./src/app/features/auth/*"],
+      "@auth/core/*": ["./src/app/core/*"],
+      "@auth/shared/*": ["./src/app/shared/*"],
     },
     "strict": true,
     "noImplicitOverride": true,
