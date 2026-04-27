@@ -1,1 +1,50 @@
-<section class="flex-1 min-h-0 h-full">trash-index works!</section>,
+<section class="flex flex-col items-center flex-1 min-h-0 h-full overflow-hidden gap-2">
+  <div class="flex-1 min-h-0 w-full overflow-y-auto">
+    @if (isLoading()) {
+      <div class="flex flex-col items-center ">
+        <lucide-icon [name]="LoaderCircle" class="w-8 h-8 text-gray-500 animate-spin"/>
+        <p class="text-sm text-gray-500">Cargando notas eliminadas...</p>
+      </div>
+    }
+    @else if (trashList().length > 0) {
+      <div class="grid grid-cols-4 gap-2">
+        @for (trash of trashList(); track trash.id) {
+          <div class="group border border-gray-300 dark:border-gray-700 rounded-xl p-4 bg-white dark:bg-gray-800 flex flex-col gap-2 cursor-pointer shadow-md hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+            <h2 class="text-sm font-medium text-gray-900 dark:text-gray-100 leading-snug">
+              {{ trash.title }}
+            </h2>
+
+            <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed flex-1">
+              {{ trash.content }}
+            </p>
+
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-[11px] text-gray-400 dark:text-gray-500">
+                {{ trash.created_at | date: 'd MMM, HH:mm' }}
+              </span>
+              <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+                (click)="trashRestoreNote(trash)"
+                >
+                  <lucide-icon [name]="RotateCw" class="w-3.5 h-3.5 text-green-400 dark:text-green-300"/>
+                </button>
+                <button class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+                (click)="deleteTrashNote(trash)"
+                >
+                  <lucide-icon [name]="Trash2" class="w-3.5 h-3.5 text-red-400 dark:text-red-300"/>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+@if (hasError()) {
+  <div class="animate-fade-in-left fixed bottom-4 right-4 bg-green-100 text-green-700 border border-green-300 p-2 rounded text-sm">
+    <lucide-icon [name]="ArchiveRestore" class="w-5 h-5 inline-block mr-2"/>
+    {{ notasRestauradas() }}
+  </div>
+}
