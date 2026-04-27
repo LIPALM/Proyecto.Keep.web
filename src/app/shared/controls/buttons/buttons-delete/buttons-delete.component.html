@@ -1,11 +1,11 @@
 <button
   type="button"
-  class="text-sm text-white rounded-[4px] w-20 lg:w-28 h-[34px] bg-actions-deleteLight
+  class="text-sm text-white rounded-sm w-20 lg:w-28 h-8 bg-actions-deleteLight
         flex justify-center items-center gap-2 hover:bg-actions-deleteDark focus:outline-primary-200 cursor-pointer"
   (click)="onClick()">
   <lucide-icon
     class="w-3 lg:flex hidden lg:w-4 text-white cursor-pointer group-hover:text-yellow-300"
-    name="trash-2">
+    [name]="Trash2">
   </lucide-icon>
   {{ textButton() }}
 </button>

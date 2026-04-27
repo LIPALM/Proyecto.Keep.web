@@ -45,4 +45,10 @@ export class NoteService {
         )
       );
   }
+
+  deleteNote$(id: number) {
+    return this.#http.delete<ApiResponseInterface<boolean>>
+    (`${this.#noteEndpoint}/notecontroller/delete/${id}`);
+  }
+
 }
