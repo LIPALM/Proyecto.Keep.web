@@ -1,5 +1,5 @@
 <section class="flex flex-col items-center flex-1 min-h-0 h-full overflow-hidden gap-2">
-  <note-form class="max-w-lg w-full" (noteSaved)="getAllNotes()"/>
+  <note-form class="max-w-lg w-full" (noteSaved)="getByUsuarioId()"/>
   <div class="flex-1 min-h-0 w-full overflow-y-auto">
     <div class="flex flex-col flex-1 min-h-0 h-full  ">
       @if(isLoading()) {
@@ -8,9 +8,9 @@
           <p class="text-sm text-gray-500">Cargando notas...</p>
         </div>
       }
-      @else if (noteList().length > 0) {
+      @else if (noteUsuarioList().length > 0) {
         <div class="grid grid-cols-4 gap-2">
-          @for (note of noteList(); track note.id) {
+          @for (note of noteUsuarioList(); track note.id) {
             <div class="group border border-gray-300 dark:border-gray-700 rounded-xl p-4 bg-white dark:bg-gray-800 flex flex-col gap-2 cursor-pointer shadow-md hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
               <h2 class="text-sm font-medium text-gray-900 dark:text-gray-100 leading-snug">
                 {{ note.title }}
@@ -22,7 +22,7 @@
 
               <div class="flex items-center justify-between mt-1">
                 <span class="text-[11px] text-gray-400 dark:text-gray-500">
-                  {{ note.createdAt | date: 'd MMM, HH:mm' }}
+                  {{ note.created_at | date: 'd MMM, HH:mm' }}
                 </span>
                 <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                   <span class="text-[10px] px-2 py-0.5 rounded-full"
@@ -41,7 +41,7 @@
                       <lucide-icon [name]="Pencil" class="w-3.5 h-3.5 text-gray-400 dark:text-yellow-300"/>
                     </button>
                     <button class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
-                      (click)="noteDelete(note)">
+                      (click)="trashNotePaper(note)">
                       <lucide-icon [name]="Trash2" class="w-3.5 h-3.5 text-gray-400 dark:text-red-300"/>
                     </button>
                   </div>
@@ -54,3 +54,15 @@
     </div>
   </div>
 </section>
+
+
+@if (hasError()) {
+  <div class="animate-fade-in-left fixed bottom-4 right-4 bg-gray-300 border border-gray-500 p-2 text-gray-500 rounded text-sm">
+    <lucide-icon
+      [name]="Shredder"
+      class="w-5 h-5 inline-block mr-2 text-gray-400"/>
+      Nota enviada a la papelera correctamente
+    />
+  </div>
+
+}
