@@ -6,10 +6,13 @@ import { FormErrorLabelComponent } from "src/app/shared/components/form-error-la
 import { NoteService } from '../../service/note.service';
 import { NoteModel } from '../../models/note.model';
 import { ValidityToggleComponent } from "src/app/shared/controls/validity-toggle/validity-toggle.component";
-import { finalize } from 'rxjs';
+import { filter, finalize, switchMap } from 'rxjs';
 import { NoteFormComponent } from "../form/note-form/note-form.component";
 import { NoteInterface } from '../../models/note.interface';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
+import { DialogService } from '@auth/shared/controls/dialog/dialog.service';
+import { DialogConfirmComponent } from '@auth/shared/controls/dialog-confirm-index/dialog-confirm-index.component';
+// import {  } from '@auth/shared/controls/dialog-confirm/dialog-confirm-component';
 
 @Component({
   selector: 'app-note-index',
@@ -17,8 +20,9 @@ import { DatePipe } from '@angular/common';
     LucideAngularModule,
     ReactiveFormsModule,
     NoteFormComponent,
-    DatePipe
-  ],
+    DatePipe,
+    NgClass
+],
   templateUrl: './note-index.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -28,13 +32,12 @@ export class NoteIndexComponent {
   readonly Pencil  = Pencil
   readonly Trash2 = Trash2
 
+  #dialogService = inject(DialogService);
   #noteService = inject(NoteService);
 
   isLoading = signal(false);
 
   noteList = signal<NoteInterface[]>([]);
-
-
 
   constructor() {
     this.getAllNotes();
@@ -57,4 +60,34 @@ export class NoteIndexComponent {
       }
     })
   }
+
+  noteDelete(note: NoteInterface) {
+    this.#dialogService.open(DialogConfirmComponent, {
+      // size: {
+      //   width: '700px',
+      //   minWidth: '320px',
+      //   maxWidth: '95%',
+      //   height: 'auto',
+      //   maxHeight: '90vh'
+      // },
+      data: {
+        itemName: note.title ,
+      }
+    })
+    .afterClosed()
+    .pipe(
+      filter(response => !!response),
+      switchMap(() => this.#noteService.deleteNote$(note.id))
+    )
+    .subscribe({
+      next: () => {
+        this.getAllNotes();
+      },
+      error: (e) => {
+        console.log('Error al eliminar la nota:', e);
+      }
+    })
+  }
+
+
 }

@@ -1,10 +1,10 @@
 <button
   type="button"
-  class="text-sm text-actions-enableDark rounded-[4px] w-20 lg:w-28 h-[34px] border-[1px] border-gray-400 flex justify-center items-center gap-1 hover:bg-gray-50 focus:outline-primary-800 cursor-pointer"
+  class="text-sm text-actions-enableDark rounded-sm w-20 lg:w-28 h-9 border border-gray-400 flex justify-center items-center gap-1 hover:bg-gray-50 focus:outline-primary-800 cursor-pointer"
   (click)="onClick()">
   <lucide-icon
     class="w-3 lg:flex hidden lg:w-4 text-actions-enableDark cursor-pointer group-hover:text-yellow-300"
-    name="x">
+    [name]="X">
   </lucide-icon>
   <!-- <svg-icon
     class="w-[12px] lg:flex hidden lg:w-4 text-actions-enableDark cursor-pointer group-hover:text-yellow-300"

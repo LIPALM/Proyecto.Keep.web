@@ -1,6 +1,12 @@
-<div class="suint-dialog-wrapper">
-  <section class="suint-dialog" #modal>
-    <ng-content></ng-content>
+<div class="fixed inset-0 z-50 flex items-center justify-center">
+  <section
+    #modal
+    class="relative z-50 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-sm mx-4">
+    <ng-content/>
   </section>
-  <div class="suint-dialog-overlay" #overlay></div>
+  <div
+    #overlay
+    class="fixed inset-0 bg-black/40"
+    (click)="onClose()">
+  </div>
 </div>
