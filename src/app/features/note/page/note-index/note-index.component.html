@@ -29,15 +29,20 @@
                     [class.bg-green-50]="note.activo"
                     [class.text-green-800]="note.activo"
                     [class.bg-gray-100]="!note.activo"
-                    [class.text-gray-500]="!note.activo">
+                    [class.text-gray-500]="!note.activo"
+                    [ngClass]="
+                      note.activo ? 'bg-green-50 text-green-500 border border-green-300' : 'bg-red-50 text-red-500 border border-red-300'
+                    "
+                    >
                     {{ note.activo ? 'Activo' : 'Inactivo' }}
                   </span>
                   <div class="flex gap-1 ">
                     <button class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                      <lucide-icon [name]="Pencil" class="w-3.5 h-3.5 text-gray-400"/>
+                      <lucide-icon [name]="Pencil" class="w-3.5 h-3.5 text-gray-400 dark:text-yellow-300"/>
                     </button>
-                    <button class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                      <lucide-icon [name]="Trash2" class="w-3.5 h-3.5 text-gray-400"/>
+                    <button class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+                      (click)="noteDelete(note)">
+                      <lucide-icon [name]="Trash2" class="w-3.5 h-3.5 text-gray-400 dark:text-red-300"/>
                     </button>
                   </div>
                 </div>
